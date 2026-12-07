@@ -1,16 +1,12 @@
-# `/interactive` — OpenCode Custom Command
+# opencode-interactive-command
 
-This custom OpenCode command configures how frequently the AI asks you questions during development.
+A custom OpenCode command that configures how frequently the AI asks you questions during development.
 
-## Features
+## Prerequisites
 
-- **Interactive configuration** — Prompts you to select your questioning preference before work begins
-- **Persistent settings** — Updates `AGENTS.md` so preferences persist across sessions
-- **Timeout fallback** — Assumes you're away if no answer is provided; defaults to a reasonable choice
+- [OpenCode](https://opencode.dev) installed and on PATH
 
 ## Installation
-
-Copy `commands/interactive.md` to your OpenCode commands directory:
 
 ```bash
 mkdir -p ~/.config/opencode/commands/
@@ -23,11 +19,20 @@ OpenCode loads the command automatically on your next session.
 
 Run in your OpenCode session:
 
-```
+```sh
 /interactive
 ```
 
-This prompts you to select how often you want AI questions.
+You will be prompted to select a questioning preference:
+
+```
+How frequently do you want the AI to ask questions?
+
+  ○ Everything — Ask about nearly every decision, including minor implementation details
+  ● Balanced — Ask about meaningful decisions, unclear requirements, and trade-offs (recommended)
+  ○ Major decisions only — Ask only about significant architectural, compatibility, or design choices
+  ○ Nothing — Disable interactive questioning entirely
+```
 
 ## Available Preferences
 
@@ -44,6 +49,10 @@ If you don't respond within the timeout, the command assumes you're away and cho
 
 The command updates your project's `AGENTS.md` file with an "Interactive Questioning — HIGH PRIORITY" section that your OpenCode session follows during development.
 
+## Status
+
+Actively maintained — compatible with current OpenCode releases.
+
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+[MIT](LICENSE) © MonomCZ
