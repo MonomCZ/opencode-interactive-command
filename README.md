@@ -10,29 +10,44 @@ A custom OpenCode command that configures how frequently the AI asks you questio
 
 ### Automatic (recommended)
 
-Copy the following prompt into your OpenCode session:
+Copy this prompt into your OpenCode session:
 
 ```text
-Install the /interactive custom command from this repository.
+Install the /interactive custom command from this GitHub repository:
 
-Before installing, use your question tool to ask me where I want the command installed:
+https://github.com/MonomCZ/opencode-interactive-command
 
-- Global — ~/.config/opencode/commands/ (available in all projects)
-- Project — .opencode/commands/ (available only in the current project)
+Follow these steps:
 
-Wait for my selection before proceeding.
+1. Ask me where I want to install the command:
+   - Global — available in all projects
+   - Project — available only in the current project
 
-Then:
-1. Create the selected directory if it doesn't exist.
-2. Copy commands/interactive.md into that directory.
-3. Do not modify the original command file.
-4. Verify that the file was copied successfully.
-5. Tell me where it was installed.
+2. Wait for my answer before continuing.
 
-If the question tool is unavailable, ask me using your normal interaction instead. Do not silently choose an installation location.
+3. Clone the repository:
+   git clone https://github.com/MonomCZ/opencode-interactive-command.git
+
+4. Install the command:
+   - Global: copy commands/interactive.md to ~/.config/opencode/commands/interactive.md
+   - Project: copy commands/interactive.md to .opencode/commands/interactive.md
+
+5. Create the destination directory if it does not exist.
+
+6. Verify that the command file was copied successfully.
+
+7. Remove the temporary cloned repository after installation.
+
+8. Tell me whether the installation succeeded and show me the installation path.
+
+Important:
+- Do not overwrite an existing interactive.md without asking me first.
+- Do not silently choose the installation location.
+- If you cannot use a question tool, ask me normally.
+- Do not modify the command's contents.
 ```
 
-The agent will ask you where to install the command and handle the installation automatically.
+OpenCode will clone the repository, ask where you want the command installed, and handle the installation automatically.
 
 ### Manual
 
