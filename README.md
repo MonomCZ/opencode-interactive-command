@@ -8,9 +8,31 @@ A custom OpenCode command that configures how frequently the AI asks you questio
 
 ## Installation
 
+### Automatic (recommended)
+
+Ask your agent to run this prompt — it will ask you where to install:
+
+> **Install `/interactive` command?**
+>
+> Where should the command be installed?
+>
+> - **Global** — `~/.config/opencode/commands/` (available in all projects)
+> - **Project** — `.opencode/commands/` (this project only)
+
+The agent will copy `commands/interactive.md` to the chosen location.
+
+### Manual
+
+**Global (all projects):**
 ```bash
 mkdir -p ~/.config/opencode/commands/
 cp commands/interactive.md ~/.config/opencode/commands/
+```
+
+**Project-only (current project):**
+```bash
+mkdir -p .opencode/commands/
+cp commands/interactive.md .opencode/commands/
 ```
 
 OpenCode loads the command automatically on your next session.
