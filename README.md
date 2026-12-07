@@ -10,14 +10,18 @@ A custom OpenCode command that configures how frequently the AI asks you questio
 
 ### Automatic (recommended)
 
-Ask your agent to run this prompt — it will ask you where to install:
+Ask your agent to run this prompt — it uses OpenCode's `question` tool to let you choose:
 
-> **Install `/interactive` command?**
->
-> Where should the command be installed?
->
-> - **Global** — `~/.config/opencode/commands/` (available in all projects)
-> - **Project** — `.opencode/commands/` (this project only)
+```js
+await tools.question({
+  question: "Where should the `/interactive` command be installed?",
+  header: "Install location",
+  options: [
+    { label: "Global", description: "~/.config/opencode/commands/ (available in all projects)" },
+    { label: "Project", description: ".opencode/commands/ (this project only)" }
+  ]
+})
+```
 
 The agent will copy `commands/interactive.md` to the chosen location.
 
