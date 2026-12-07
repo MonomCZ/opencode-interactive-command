@@ -1,6 +1,6 @@
 # `/interactive` — OpenCode Custom Command
 
-This is a custom OpenCode command that configures how frequently the AI should ask you questions during development.
+This custom OpenCode command configures how frequently the AI asks you questions during development.
 
 ## Features
 
@@ -10,18 +10,18 @@ This is a custom OpenCode command that configures how frequently the AI should a
 
 ## Installation
 
-Copy `commands/interactive.md` to your project's OpenCode commands directory:
+Copy `commands/interactive.md` to your OpenCode commands directory:
 
 ```bash
 mkdir -p ~/.config/opencode/commands/
 cp commands/interactive.md ~/.config/opencode/commands/
 ```
 
-The command will be automatically loaded by OpenCode on your next session.
+OpenCode loads the command automatically on your next session.
 
 ## Usage
 
-In your OpenCode session, run:
+Run in your OpenCode session:
 
 ```
 /interactive
@@ -38,7 +38,7 @@ This prompts you to select how often you want AI questions.
 
 ## Default Behavior
 
-If you don't respond within the timeout, the command assumes you're away and chooses the most reasonable default based on project context. It prefers the "Balanced" setting in most cases.
+If you don't respond within the timeout, the command assumes you're away and chooses the most reasonable default based on project context. It prefers "Balanced" in most cases.
 
 ## AGENTS.md Integration
 
